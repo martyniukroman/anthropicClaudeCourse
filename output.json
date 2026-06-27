@@ -1,0 +1,87 @@
+[
+  {
+    "output": "```json\n[\n  \"organizational behavior\",\n  \"environmental sustainability\",\n  \"supply chain management\",\n  \"institutional theory\",\n  \"stakeholder capitalism\",\n  \"corporate social responsibility\",\n  \"employee engagement\",\n  \"operational efficiency\",\n  \"carbon footprint reduction\",\n  \"worker motivation\",\n  \"organizational culture change\",\n  \"employee retention\",\n  \"brand reputation\",\n  \"waste management\",\n  \"environmental stewardship\",\n  \"human resource management\",\n  \"mixed-methods research\"\n]\n```",
+    "test_case": {
+      "prompt_inputs": {
+        "content": "This study examines the intersection of organizational behavior and environmental sustainability in supply chain management. Drawing from institutional theory and stakeholder capitalism frameworks, we analyze how corporate social responsibility initiatives influence employee engagement and operational efficiency. Our mixed-methods approach combines quantitative analysis of carbon footprint reduction metrics with qualitative interviews exploring worker motivation and organizational culture change. Results indicate that sustainability-oriented practices correlate with improved employee retention rates and enhanced brand reputation, while simultaneously reducing waste management costs by 23%. The findings suggest that environmental stewardship and human resource management are increasingly intertwined, challenging traditional disciplinary boundaries in business administration."
+      },
+      "solution_criteria": [
+        "Extracts all distinct topics without duplicates (e.g., organizational behavior, environmental sustainability, supply chain management, corporate social responsibility, employee engagement, institutional theory, stakeholder capitalism, sustainability practices, brand reputation, human resource management)",
+        "Delineates overlapping interdisciplinary topics as separate items where they represent distinct subject areas",
+        "Returns output as a valid JSON array of strings"
+      ],
+      "task_description": "Extract topics out of passage of text from a scholarly article into a JSON array of strings",
+      "scenario": "Testing with an abstract from a social sciences article containing overlapping and interdisciplinary topics to verify accurate topic delineation"
+    },
+    "score": 8,
+    "reasoning": "The solution meets all mandatory requirements: it is a valid JSON array of strings containing topics from the article with no extra commentary. It successfully extracts 17 distinct topics and appropriately separates interdisciplinary concepts. However, there are two minor content issues: the omission of 'sustainability practices' (explicitly mentioned in results section) and the inclusion of 'mixed-methods research' which describes methodology rather than substantive topic matter. These are secondary criteria issues that don't violate mandatory requirements but represent incompleteness and slight misalignment with the task's focus on extracting topics rather than methodological approaches."
+  },
+  {
+    "output": "```json\n[\n  \"quantum entanglement\",\n  \"many-body systems\",\n  \"non-local correlations\",\n  \"condensed matter physics\",\n  \"topological quantum computing\",\n  \"Majorana fermions\",\n  \"non-Abelian anyons\",\n  \"fault-tolerant qubit operations\",\n  \"Berry phase\",\n  \"Chern-Simons theory\",\n  \"decoherence suppression\",\n  \"spin-orbit coupling\",\n  \"electron-electron interactions\",\n  \"two-dimensional electron gases\",\n  \"fractional quantum Hall states\",\n  \"filling factor\",\n  \"anyonic excitations\",\n  \"cavity quantum electrodynamics\",\n  \"Rabi oscillations\",\n  \"Jaynes-Cummings dynamics\",\n  \"photon-atom interactions\",\n  \"quantum information processing\"\n]\n```",
+    "test_case": {
+      "prompt_inputs": {
+        "content": "The phenomenon of quantum entanglement in many-body systems has profound implications for understanding non-local correlations in condensed matter physics. Recent advances in topological quantum computing leverage Majorana fermions and non-Abelian anyons to achieve fault-tolerant qubit operations, while simultaneously exploiting Berry phase effects and Chern-Simons theory to suppress decoherence. Furthermore, the interplay between spin-orbit coupling and electron-electron interactions in two-dimensional electron gases generates exotic phases including fractional quantum Hall states with filling factor \u03bd = 1/3, characterized by anyonic excitations. These developments intersect with advances in cavity quantum electrodynamics, where Rabi oscillations and Jaynes-Cummings dynamics enable precise manipulation of photon-atom interactions for quantum information processing."
+      },
+      "solution_criteria": [
+        "Captures all domain-specific physics terminology and concepts as distinct topics (e.g., quantum entanglement, Majorana fermions, Berry phase, fractional quantum Hall states)",
+        "Includes mathematical and theoretical frameworks mentioned (e.g., Chern-Simons theory, Jaynes-Cummings dynamics)",
+        "Returns results as a valid JSON array of strings with no additional formatting or explanations"
+      ],
+      "task_description": "Extract topics out of passage of text from a scholarly article into a JSON array of strings",
+      "scenario": "Testing with a highly technical physics passage containing domain-specific jargon and mathematical concepts to ensure specialized terminology is captured as distinct topics"
+    },
+    "score": 9,
+    "reasoning": "The solution meets all mandatory requirements: it is a valid JSON array of strings containing topics from the passage, with no extra commentary, and returns only the JSON array. It successfully captures the domain-specific physics terminology and theoretical frameworks as specified in the secondary criteria. The extraction is thorough and accurate, covering major concepts across quantum computing, condensed matter physics, and quantum information processing. The minor weaknesses regarding 'decoherence suppression' and potential omission of 'non-Abelian' as a separate topic are marginal and do not significantly impact the overall quality of the extraction, as the current phrasing remains semantically accurate and contextually appropriate."
+  },
+  {
+    "output": "```json\n[\n  \"Victorian Gothic literature\",\n  \"Female agency\",\n  \"Domestic confinement\",\n  \"Psychological liberation\",\n  \"Architectural imagery\",\n  \"Patriarchal control\",\n  \"Fragmented consciousness\",\n  \"Female subjectivity\",\n  \"Gender hierarchies\",\n  \"Intertextual analysis\",\n  \"Romantic poetry\",\n  \"Female hysteria\",\n  \"Victorian scientific authority\",\n  \"Counternarrative\",\n  \"Normative expectations of womanhood\",\n  \"Liminal space\",\n  \"Palimpsest\",\n  \"Hidden chambers and locked doors\"\n]\n```",
+    "test_case": {
+      "prompt_inputs": {
+        "content": "In her analysis of Victorian Gothic literature, the scholar examines how Bront\u00eb's protagonist navigates the liminal space between domestic confinement and psychological liberation, employing architectural imagery as a metaphorical framework for female agency. The crumbling manor becomes a palimpsest of patriarchal control, its hidden chambers and locked doors reflecting the protagonist's fragmented consciousness. Through intertextual engagement with Romantic poetry and contemporary medical discourse on female hysteria, the narrative simultaneously critiques Victorian scientific authority while staging a counternarrative of female subjectivity that challenges the period's rigid gender hierarchies and normative expectations of womanhood."
+      },
+      "solution_criteria": [
+        "Extracts both explicit topics (e.g., Victorian Gothic literature, female agency) and implicit/inferred topics (e.g., patriarchal control, gender hierarchies, female subjectivity) that require contextual understanding",
+        "Returns results as a JSON array of strings with no additional formatting or explanation",
+        "Captures thematic concepts and analytical frameworks present in the passage, not just surface-level keywords"
+      ],
+      "task_description": "Extract topics out of passage of text from a scholarly article into a JSON array of strings",
+      "scenario": "Testing with a humanities passage on literary analysis that contains implicit themes and contextual topics requiring inference beyond explicit mentions"
+    },
+    "score": 9,
+    "reasoning": "The solution fully satisfies all mandatory requirements: it is a JSON array of strings containing topics from the passage, with no extra commentary, and nothing but the JSON array is provided. It also meets the secondary criteria by extracting both explicit and implicit topics with strong thematic depth. The extraction demonstrates sophisticated understanding of the scholarly content, capturing analytical frameworks like 'intertextual analysis' and 'palimpsest' alongside core themes. While a few entries could be debated as slightly tangential or overly specific, they are all defensible as topics present in the passage. The solution performs exactly as specified without exceeding or falling short of requirements."
+  },
+  {
+    "output": "```json\n[\n  \"randomized controlled trial\",\n  \"immunotherapy\",\n  \"advanced melanoma\",\n  \"BRAF mutation status\",\n  \"checkpoint inhibitor therapy\",\n  \"overall survival\",\n  \"progression-free survival\",\n  \"quality of life metrics\",\n  \"adverse events\",\n  \"immune-related adverse events\",\n  \"grade 3-4 toxicities\",\n  \"colitis\",\n  \"hepatotoxicity\",\n  \"PD-L1 expression\",\n  \"biomarker analysis\",\n  \"treatment response rates\",\n  \"multivariate analysis\",\n  \"lactate dehydrogenase levels\",\n  \"tumor mutation burden\",\n  \"patient stratification\",\n  \"combination immunotherapy\",\n  \"biomarker profiling\",\n  \"treatment efficacy\"\n]\n```",
+    "test_case": {
+      "prompt_inputs": {
+        "content": "This randomized controlled trial evaluated the efficacy of a novel immunotherapy protocol in treating advanced melanoma patients. Methods involved 247 participants stratified by BRAF mutation status, with cohorts receiving either combination checkpoint inhibitor therapy or standard-of-care treatment over a 24-month period. Primary endpoints measured overall survival rates and progression-free survival, while secondary outcomes assessed quality of life metrics and adverse event profiles. Results demonstrated a 34% improvement in median overall survival (18.2 months vs. 13.6 months, p<0.001) in the intervention group. Notably, immune-related adverse events occurred in 42% of treated patients, with grade 3-4 toxicities in 12%, primarily manifesting as colitis and hepatotoxicity. Biomarker analysis revealed that patients with elevated PD-L1 expression (>50%) showed superior response rates of 68% compared to 41% in PD-L1 low expressers. Multivariate analysis identified baseline lactate dehydrogenase levels and tumor mutation burden as independent predictors of treatment response. These findings suggest that combination immunotherapy with appropriate patient selection based on biomarker profiling may represent a significant advancement in melanoma management."
+      },
+      "solution_criteria": [
+        "Extracts topics from both methodology sections (study design, patient stratification, endpoints) and findings sections (survival outcomes, adverse events, biomarker analysis)",
+        "Returns output as a JSON array of strings",
+        "Captures key clinical and scientific concepts relevant to the research article"
+      ],
+      "task_description": "Extract topics out of passage of text from a scholarly article into a JSON array of strings",
+      "scenario": "Testing with a multi-paragraph passage from a medical research article containing both methodology topics and findings topics to verify comprehensive extraction across different sections"
+    },
+    "score": 9,
+    "reasoning": "The solution fully satisfies all mandatory requirements: it is a valid JSON array of strings containing topics without extra commentary, and nothing else is included in the response. It meets the secondary criteria by extracting topics from both methodology and findings sections, capturing key clinical and scientific concepts. The 23 topics extracted are highly relevant and well-selected. While a few minor topics from the passage could have been included (study duration, control treatment specification), the omissions are minor and do not significantly detract from the comprehensiveness of the extraction. The solution demonstrates strong understanding of what constitutes a 'topic' in this scholarly context."
+  },
+  {
+    "output": "```json\n[\n  \"Microplastic accumulation in aquatic ecosystems\",\n  \"Effects on fish gill function\",\n  \"Fish metabolic rates and survival\"\n]\n```",
+    "test_case": {
+      "prompt_inputs": {
+        "content": "This study examines the relationship between microplastic accumulation in aquatic ecosystems and its effects on fish gill function. We collected water samples from five freshwater lakes and analyzed particle size distribution using electron microscopy. Our findings demonstrate that microplastics ranging from 10-100 micrometers significantly impair oxygen absorption in gill tissues, with higher concentrations correlating to reduced fish metabolic rates and survival rates in laboratory conditions."
+      },
+      "solution_criteria": [
+        "Extracts exactly 2-3 main topics without including subtopics or methodological details",
+        "Returns topics as a JSON array of strings",
+        "Avoids false positives such as extracting methods, measurements, or results as standalone topics"
+      ],
+      "task_description": "Extract topics out of passage of text from a scholarly article into a JSON array of strings",
+      "scenario": "Testing with a brief, focused passage containing only 2-3 clear topics to verify the prompt handles minimal topic extraction without false positives"
+    },
+    "score": 8,
+    "reasoning": "The solution meets all mandatory requirements: it contains a valid JSON array of strings, each string is a clean topic without extra commentary, and the response is only the JSON array. It also satisfies the secondary criteria by extracting 2-3 main topics and avoiding methodological details. The topic selection is reasonable, though there's minor ambiguity about whether the third item represents a distinct topic or overlaps with gill function effects. The extraction is defensible and appropriate for the task."
+  }
+]

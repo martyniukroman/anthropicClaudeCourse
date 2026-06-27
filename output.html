@@ -1,0 +1,289 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Prompt Evaluation Report</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                margin: 0;
+                padding: 20px;
+                color: #333;
+            }
+            .header {
+                background-color: #f0f0f0;
+                padding: 20px;
+                border-radius: 5px;
+                margin-bottom: 20px;
+            }
+            .summary-stats {
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .stat-box {
+                background-color: #fff;
+                border-radius: 5px;
+                padding: 15px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                flex-basis: 30%;
+                min-width: 200px;
+            }
+            .stat-value {
+                font-size: 24px;
+                font-weight: bold;
+                margin-top: 5px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+            th {
+                background-color: #4a4a4a;
+                color: white;
+                text-align: left;
+                padding: 12px;
+            }
+            td {
+                padding: 10px;
+                border-bottom: 1px solid #ddd;
+                vertical-align: top;
+            }
+            tr:nth-child(even) {
+                background-color: #f9f9f9;
+            }
+            .output-cell {
+                white-space: pre-wrap;
+            }
+            .score {
+                font-weight: bold;
+                padding: 5px 10px;
+                border-radius: 3px;
+                display: inline-block;
+            }
+            .score-high {
+                background-color: #c8e6c9;
+                color: #2e7d32;
+            }
+            .score-medium {
+                background-color: #fff9c4;
+                color: #f57f17;
+            }
+            .score-low {
+                background-color: #ffcdd2;
+                color: #c62828;
+            }
+            .output {
+                overflow: auto;
+                white-space: pre-wrap;
+            }
+
+            .output pre {
+                background-color: #f5f5f5;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                padding: 10px;
+                margin: 0;
+                font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+                font-size: 14px;
+                line-height: 1.4;
+                color: #333;
+                box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+                overflow-x: auto;
+                white-space: pre-wrap; 
+                word-wrap: break-word; 
+            }
+
+            td {
+                width: 20%;
+            }
+            .score-col {
+                width: 80px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Prompt Evaluation Report</h1>
+            <div class="summary-stats">
+                <div class="stat-box">
+                    <div>Total Test Cases</div>
+                    <div class="stat-value">5</div>
+                </div>
+                <div class="stat-box">
+                    <div>Average Score</div>
+                    <div class="stat-value">8.6 / 10</div>
+                </div>
+                <div class="stat-box">
+                    <div>Pass Rate (≥7)</div>
+                    <div class="stat-value">100.0%</div>
+                </div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Scenario</th>
+                    <th>Prompt Inputs</th>
+                    <th>Solution Criteria</th>
+                    <th>Output</th>
+                    <th>Score</th>
+                    <th>Reasoning</th>
+                </tr>
+            </thead>
+            <tbody>
+    
+            <tr>
+                <td>Testing with an abstract from a social sciences article containing overlapping and interdisciplinary topics to verify accurate topic delineation</td>
+                <td class="prompt-inputs"><strong>content:</strong> This study examines the intersection of organizational behavior and environmental sustainability in supply chain management. Drawing from institutional theory and stakeholder capitalism frameworks, we analyze how corporate social responsibility initiatives influence employee engagement and operational efficiency. Our mixed-methods approach combines quantitative analysis of carbon footprint reduction metrics with qualitative interviews exploring worker motivation and organizational culture change. Results indicate that sustainability-oriented practices correlate with improved employee retention rates and enhanced brand reputation, while simultaneously reducing waste management costs by 23%. The findings suggest that environmental stewardship and human resource management are increasingly intertwined, challenging traditional disciplinary boundaries in business administration.</td>
+                <td class="criteria">• Extracts all distinct topics without duplicates (e.g., organizational behavior, environmental sustainability, supply chain management, corporate social responsibility, employee engagement, institutional theory, stakeholder capitalism, sustainability practices, brand reputation, human resource management)<br>• Delineates overlapping interdisciplinary topics as separate items where they represent distinct subject areas<br>• Returns output as a valid JSON array of strings</td>
+                <td class="output"><pre>```json
+[
+  "organizational behavior",
+  "environmental sustainability",
+  "supply chain management",
+  "institutional theory",
+  "stakeholder capitalism",
+  "corporate social responsibility",
+  "employee engagement",
+  "operational efficiency",
+  "carbon footprint reduction",
+  "worker motivation",
+  "organizational culture change",
+  "employee retention",
+  "brand reputation",
+  "waste management",
+  "environmental stewardship",
+  "human resource management",
+  "mixed-methods research"
+]
+```</pre></td>
+                <td class="score-col"><span class="score score-high">8</span></td>
+                <td class="reasoning">The solution meets all mandatory requirements: it is a valid JSON array of strings containing topics from the article with no extra commentary. It successfully extracts 17 distinct topics and appropriately separates interdisciplinary concepts. However, there are two minor content issues: the omission of 'sustainability practices' (explicitly mentioned in results section) and the inclusion of 'mixed-methods research' which describes methodology rather than substantive topic matter. These are secondary criteria issues that don't violate mandatory requirements but represent incompleteness and slight misalignment with the task's focus on extracting topics rather than methodological approaches.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a highly technical physics passage containing domain-specific jargon and mathematical concepts to ensure specialized terminology is captured as distinct topics</td>
+                <td class="prompt-inputs"><strong>content:</strong> The phenomenon of quantum entanglement in many-body systems has profound implications for understanding non-local correlations in condensed matter physics. Recent advances in topological quantum computing leverage Majorana fermions and non-Abelian anyons to achieve fault-tolerant qubit operations, while simultaneously exploiting Berry phase effects and Chern-Simons theory to suppress decoherence. Furthermore, the interplay between spin-orbit coupling and electron-electron interactions in two-dimensional electron gases generates exotic phases including fractional quantum Hall states with filling factor ν = 1/3, characterized by anyonic excitations. These developments intersect with advances in cavity quantum electrodynamics, where Rabi oscillations and Jaynes-Cummings dynamics enable precise manipulation of photon-atom interactions for quantum information processing.</td>
+                <td class="criteria">• Captures all domain-specific physics terminology and concepts as distinct topics (e.g., quantum entanglement, Majorana fermions, Berry phase, fractional quantum Hall states)<br>• Includes mathematical and theoretical frameworks mentioned (e.g., Chern-Simons theory, Jaynes-Cummings dynamics)<br>• Returns results as a valid JSON array of strings with no additional formatting or explanations</td>
+                <td class="output"><pre>```json
+[
+  "quantum entanglement",
+  "many-body systems",
+  "non-local correlations",
+  "condensed matter physics",
+  "topological quantum computing",
+  "Majorana fermions",
+  "non-Abelian anyons",
+  "fault-tolerant qubit operations",
+  "Berry phase",
+  "Chern-Simons theory",
+  "decoherence suppression",
+  "spin-orbit coupling",
+  "electron-electron interactions",
+  "two-dimensional electron gases",
+  "fractional quantum Hall states",
+  "filling factor",
+  "anyonic excitations",
+  "cavity quantum electrodynamics",
+  "Rabi oscillations",
+  "Jaynes-Cummings dynamics",
+  "photon-atom interactions",
+  "quantum information processing"
+]
+```</pre></td>
+                <td class="score-col"><span class="score score-high">9</span></td>
+                <td class="reasoning">The solution meets all mandatory requirements: it is a valid JSON array of strings containing topics from the passage, with no extra commentary, and returns only the JSON array. It successfully captures the domain-specific physics terminology and theoretical frameworks as specified in the secondary criteria. The extraction is thorough and accurate, covering major concepts across quantum computing, condensed matter physics, and quantum information processing. The minor weaknesses regarding 'decoherence suppression' and potential omission of 'non-Abelian' as a separate topic are marginal and do not significantly impact the overall quality of the extraction, as the current phrasing remains semantically accurate and contextually appropriate.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a humanities passage on literary analysis that contains implicit themes and contextual topics requiring inference beyond explicit mentions</td>
+                <td class="prompt-inputs"><strong>content:</strong> In her analysis of Victorian Gothic literature, the scholar examines how Brontë's protagonist navigates the liminal space between domestic confinement and psychological liberation, employing architectural imagery as a metaphorical framework for female agency. The crumbling manor becomes a palimpsest of patriarchal control, its hidden chambers and locked doors reflecting the protagonist's fragmented consciousness. Through intertextual engagement with Romantic poetry and contemporary medical discourse on female hysteria, the narrative simultaneously critiques Victorian scientific authority while staging a counternarrative of female subjectivity that challenges the period's rigid gender hierarchies and normative expectations of womanhood.</td>
+                <td class="criteria">• Extracts both explicit topics (e.g., Victorian Gothic literature, female agency) and implicit/inferred topics (e.g., patriarchal control, gender hierarchies, female subjectivity) that require contextual understanding<br>• Returns results as a JSON array of strings with no additional formatting or explanation<br>• Captures thematic concepts and analytical frameworks present in the passage, not just surface-level keywords</td>
+                <td class="output"><pre>```json
+[
+  "Victorian Gothic literature",
+  "Female agency",
+  "Domestic confinement",
+  "Psychological liberation",
+  "Architectural imagery",
+  "Patriarchal control",
+  "Fragmented consciousness",
+  "Female subjectivity",
+  "Gender hierarchies",
+  "Intertextual analysis",
+  "Romantic poetry",
+  "Female hysteria",
+  "Victorian scientific authority",
+  "Counternarrative",
+  "Normative expectations of womanhood",
+  "Liminal space",
+  "Palimpsest",
+  "Hidden chambers and locked doors"
+]
+```</pre></td>
+                <td class="score-col"><span class="score score-high">9</span></td>
+                <td class="reasoning">The solution fully satisfies all mandatory requirements: it is a JSON array of strings containing topics from the passage, with no extra commentary, and nothing but the JSON array is provided. It also meets the secondary criteria by extracting both explicit and implicit topics with strong thematic depth. The extraction demonstrates sophisticated understanding of the scholarly content, capturing analytical frameworks like 'intertextual analysis' and 'palimpsest' alongside core themes. While a few entries could be debated as slightly tangential or overly specific, they are all defensible as topics present in the passage. The solution performs exactly as specified without exceeding or falling short of requirements.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a multi-paragraph passage from a medical research article containing both methodology topics and findings topics to verify comprehensive extraction across different sections</td>
+                <td class="prompt-inputs"><strong>content:</strong> This randomized controlled trial evaluated the efficacy of a novel immunotherapy protocol in treating advanced melanoma patients. Methods involved 247 participants stratified by BRAF mutation status, with cohorts receiving either combination checkpoint inhibitor therapy or standard-of-care treatment over a 24-month period. Primary endpoints measured overall survival rates and progression-free survival, while secondary outcomes assessed quality of life metrics and adverse event profiles. Results demonstrated a 34% improvement in median overall survival (18.2 months vs. 13.6 months, p<0.001) in the intervention group. Notably, immune-related adverse events occurred in 42% of treated patients, with grade 3-4 toxicities in 12%, primarily manifesting as colitis and hepatotoxicity. Biomarker analysis revealed that patients with elevated PD-L1 expression (>50%) showed superior response rates of 68% compared to 41% in PD-L1 low expressers. Multivariate analysis identified baseline lactate dehydrogenase levels and tumor mutation burden as independent predictors of treatment response. These findings suggest that combination immunotherapy with appropriate patient selection based on biomarker profiling may represent a significant advancement in melanoma management.</td>
+                <td class="criteria">• Extracts topics from both methodology sections (study design, patient stratification, endpoints) and findings sections (survival outcomes, adverse events, biomarker analysis)<br>• Returns output as a JSON array of strings<br>• Captures key clinical and scientific concepts relevant to the research article</td>
+                <td class="output"><pre>```json
+[
+  "randomized controlled trial",
+  "immunotherapy",
+  "advanced melanoma",
+  "BRAF mutation status",
+  "checkpoint inhibitor therapy",
+  "overall survival",
+  "progression-free survival",
+  "quality of life metrics",
+  "adverse events",
+  "immune-related adverse events",
+  "grade 3-4 toxicities",
+  "colitis",
+  "hepatotoxicity",
+  "PD-L1 expression",
+  "biomarker analysis",
+  "treatment response rates",
+  "multivariate analysis",
+  "lactate dehydrogenase levels",
+  "tumor mutation burden",
+  "patient stratification",
+  "combination immunotherapy",
+  "biomarker profiling",
+  "treatment efficacy"
+]
+```</pre></td>
+                <td class="score-col"><span class="score score-high">9</span></td>
+                <td class="reasoning">The solution fully satisfies all mandatory requirements: it is a valid JSON array of strings containing topics without extra commentary, and nothing else is included in the response. It meets the secondary criteria by extracting topics from both methodology and findings sections, capturing key clinical and scientific concepts. The 23 topics extracted are highly relevant and well-selected. While a few minor topics from the passage could have been included (study duration, control treatment specification), the omissions are minor and do not significantly detract from the comprehensiveness of the extraction. The solution demonstrates strong understanding of what constitutes a 'topic' in this scholarly context.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a brief, focused passage containing only 2-3 clear topics to verify the prompt handles minimal topic extraction without false positives</td>
+                <td class="prompt-inputs"><strong>content:</strong> This study examines the relationship between microplastic accumulation in aquatic ecosystems and its effects on fish gill function. We collected water samples from five freshwater lakes and analyzed particle size distribution using electron microscopy. Our findings demonstrate that microplastics ranging from 10-100 micrometers significantly impair oxygen absorption in gill tissues, with higher concentrations correlating to reduced fish metabolic rates and survival rates in laboratory conditions.</td>
+                <td class="criteria">• Extracts exactly 2-3 main topics without including subtopics or methodological details<br>• Returns topics as a JSON array of strings<br>• Avoids false positives such as extracting methods, measurements, or results as standalone topics</td>
+                <td class="output"><pre>```json
+[
+  "Microplastic accumulation in aquatic ecosystems",
+  "Effects on fish gill function",
+  "Fish metabolic rates and survival"
+]
+```</pre></td>
+                <td class="score-col"><span class="score score-high">8</span></td>
+                <td class="reasoning">The solution meets all mandatory requirements: it contains a valid JSON array of strings, each string is a clean topic without extra commentary, and the response is only the JSON array. It also satisfies the secondary criteria by extracting 2-3 main topics and avoiding methodological details. The topic selection is reasonable, though there's minor ambiguity about whether the third item represents a distinct topic or overlaps with gill function effects. The extraction is defensible and appropriate for the task.</td>
+            </tr>
+        
+            </tbody>
+        </table>
+    </body>
+    </html>
+    
